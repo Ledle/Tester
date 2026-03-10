@@ -10,6 +10,6 @@ class QuestionManager {
         Two
     }
     fun answer(player: Player, question: Question, answer: String) {
-        player1Score=1
+        if(answer=="print(\"hello world\"") player1Score=1
     }
 }

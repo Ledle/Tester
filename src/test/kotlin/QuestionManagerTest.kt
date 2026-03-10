@@ -29,7 +29,17 @@ class QuestionManagerTest {
     fun answerQuestion(){
         val questionManager = QuestionManager()
         val question = Question("print(hello world)", "print(\"hello world\"")
+        questionManager.addQuestion(question)
         questionManager.answer(QuestionManager.Player.One, question, "print(\"hello world\"")
         assertEquals(1,questionManager.player1Score)
     }
+    @Test
+    fun wrongAnswer(){
+        val questionManager = QuestionManager()
+        val question = Question("print(hello world)", "print(\"hello world\"")
+        questionManager.addQuestion(question)
+        questionManager.answer(QuestionManager.Player.One, question, ".")
+        assertEquals(0,questionManager.player1Score)
+    }
+
 }
