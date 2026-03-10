@@ -25,6 +25,7 @@ class QuestionManagerTest {
         assertEquals(questionManager.player2Score, 0)
     }
 
+    @Test
     fun answerQuestion(){
         val questionManager = QuestionManager()
         val question = Question("print(hello world)", "print(\"hello world\"")
