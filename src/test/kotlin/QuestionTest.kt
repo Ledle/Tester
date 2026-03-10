@@ -17,4 +17,5 @@ class QuestionTest {
         assertContains(variants,"print(\"hello world\"")
         assertContains(variants,"printf(hello world)")
     }
+
 }
