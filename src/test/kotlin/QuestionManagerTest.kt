@@ -1,5 +1,6 @@
 import org.pet.Question
 import org.pet.QuestionManager
+import org.pet.QuestionManager.Player
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
@@ -41,5 +42,18 @@ class QuestionManagerTest {
         questionManager.answer(QuestionManager.Player.One, question, ".")
         assertEquals(0,questionManager.player1Score)
     }
-
+    @Test
+    fun startTesting(){
+        val questionManager = QuestionManager()
+        val question = Question("print(hello world)", "print(\"hello world\"")
+        val question2 = Question("while i<5:\nprint(i)", "while i<5:\nprint(i)\ni+=1")
+        questionManager.addQuestion(question)
+        questionManager.addQuestion(question2)
+        questionManager.startTesting()
+        val current = questionManager.getQuestion()
+        questionManager.answer(Player.One,current,"print(\"hello world\"")
+        val current2 = questionManager.getQuestion()
+        assertEquals(question,current)
+        assertEquals(question2,current2)
+    }
 }
