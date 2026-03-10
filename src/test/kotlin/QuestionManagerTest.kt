@@ -24,4 +24,11 @@ class QuestionManagerTest {
         assertEquals(questionManager.player1Score,0)
         assertEquals(questionManager.player2Score, 0)
     }
+
+    fun answerQuestion(){
+        val questionManager = QuestionManager()
+        val question = Question("print(hello world)", "print(\"hello world\"")
+        questionManager.answer(QuestionManager.Player.One, question, "print(\"hello world\"")
+        assertEquals(1,questionManager.player1Score)
+    }
 }
