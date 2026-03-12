@@ -4,8 +4,10 @@ import org.pet.QuestionManager.Player
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class QuestionManagerTest {
     @Test
@@ -101,5 +103,19 @@ class QuestionManagerTest {
         qm.answer(Player.One,q1,"b")
 
         assertEquals(Player.Two, qm.currentPlayer)
+    }
+    @Test
+    fun gameEndTest(){
+        val qm = QuestionManager()
+
+        val q1 = Question("a","b")
+        qm.addQuestion(q1)
+
+        qm.startTesting()
+        assertFalse(qm.isGameEnd)
+        val current = qm.getQuestion()
+        qm.answer(Player.One,current,"b")
+
+        assertTrue(qm.isGameEnd)
     }
 }
