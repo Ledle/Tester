@@ -84,4 +84,22 @@ class QuestionManagerTest {
 
         assertEquals(1,qm.player2Score)
     }
+    @Test
+    fun playersTakeTurns(){
+        val qm = QuestionManager()
+
+        val q1 = Question("a","b")
+        val q2 = Question("c","d")
+
+        qm.addQuestion(q1)
+        qm.addQuestion(q2)
+
+        qm.startTesting()
+
+        assertEquals(Player.One, qm.currentPlayer)
+
+        qm.answer(Player.One,q1,"b")
+
+        assertEquals(Player.Two, qm.currentPlayer)
+    }
 }
