@@ -13,7 +13,15 @@ class QuestionManager {
         Two
     }
     fun answer(player: Player, question: Question, answer: String) {
-        if(answer=="print(\"hello world\"") player1Score=1
+        if(answer==question.answer) setScore(player,getScore(player)+1)
+    }
+    private fun getScore(player: Player): Int {
+        if (player == Player.One) return player1Score
+        else return player2Score
+    }
+    private fun setScore(player: Player, value: Int) {
+        if (player == Player.One) player1Score=value
+        else player2Score = value
     }
     fun startTesting(){questionIt = questions.iterator()}
     fun getQuestion(): Question {

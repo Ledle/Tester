@@ -71,4 +71,17 @@ class QuestionManagerTest {
 
         assertEquals(current,qm.getQuestion())
     }
+    @Test
+    fun playerTwoGetsScore(){
+        val qm = QuestionManager()
+
+        val q = Question("a","b")
+        qm.addQuestion(q)
+
+        qm.startTesting()
+
+        qm.answer(Player.Two,q,"b")
+
+        assertEquals(1,qm.player2Score)
+    }
 }
