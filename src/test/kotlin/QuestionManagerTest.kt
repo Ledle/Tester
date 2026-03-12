@@ -5,6 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 
 class QuestionManagerTest {
     @Test
@@ -55,5 +56,19 @@ class QuestionManagerTest {
         val current2 = questionManager.getQuestion()
         assertEquals(question,current)
         assertEquals(question2,current2)
+    }
+    @Test
+    fun questionEndTest(){
+        val qm = QuestionManager()
+
+        val q1 = Question("a","b")
+        qm.addQuestion(q1)
+
+        qm.startTesting()
+
+        val current = qm.getQuestion()
+        qm.answer(Player.One,current,"b")
+
+        assertEquals(current,qm.getQuestion())
     }
 }
